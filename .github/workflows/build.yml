@@ -1,0 +1,85 @@
+name: Build ipk and release
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/**"
+      - "luci-app-kanade/**"
+      - "kanade/Makefile"
+      - ".github/workflows/build.yml"
+    tags:
+      - "v*"
+  schedule:
+    # Weekly check for a new upstream Kanade release (Mon 03:17 UTC)
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check upstream and update version pins
+        id: upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          latest="$(gh api repos/ShirabeNetwork/Kanade/releases/latest --jq .tag_name)"
+          version="${latest#v}"
+          current="$(sed -n 's/^VERSION="\(.*\)"/\1/p' scripts/versions.sh)"
+          echo "upstream=$version current=$current"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$version" != "$current" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            sh scripts/update-version.sh "$version"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fetch upstream client, libcronet and glibc, build ipk+apk
+        run: |
+          set -eu
+          # Downloads official kanade-client + libcronet (verified
+          # against upstream SHA256SUMS) and pinned Debian glibc .debs
+          # (verified against hashes in scripts/versions.sh).
+          assets="$(sh scripts/fetch-kanade.sh /tmp/kanade-assets)"
+          KANADE_ASSETS="$assets" sh scripts/build-ipk.sh dist
+          # apk packages for OpenWrt 25.12+ (apk-tools 3.x static binary)
+          curl -L --fail -o /tmp/apk-tools-static.apk \
+            https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/apk-tools-static-3.0.15-r0.apk
+          mkdir -p /tmp/apktool && tar xzf /tmp/apk-tools-static.apk -C /tmp/apktool
+          APK_BIN=/tmp/apktool/sbin/apk.static \
+          KANADE_ASSETS="$assets" sh scripts/build-apk.sh dist
+          cd dist && sha256sum *.ipk *.apk > SHA256SUMS && cat SHA256SUMS
+
+      - name: Commit version bump (scheduled runs)
+        if: github.event_name == 'schedule' && steps.upstream.outputs.changed == 'true'
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/versions.sh README.md
+          git commit -m "Update Kanade core to ${{ steps.upstream.outputs.version }}"
+          git push
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          version="${{ steps.upstream.outputs.version }}"
+          tag="v${version}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" dist/*.ipk dist/*.apk dist/SHA256SUMS --clobber
+          else
+            gh release create "$tag" dist/*.ipk dist/*.apk dist/SHA256SUMS \
+              --title "openwrt-kanade ${version}" \
+              --notes "LuCI plugin + Kanade client ${version} (official binary + libcronet + bundled glibc) for OpenWrt x86_64/aarch64. .ipk for OpenWrt 24.10 and older (opkg), .apk for 25.12+ (apk add --allow-untrusted). SOCKS5 only, no TUN. Upstream: https://github.com/ShirabeNetwork/Kanade/releases/tag/v${version}"
+          fi
