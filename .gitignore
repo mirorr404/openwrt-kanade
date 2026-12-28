@@ -1,0 +1,6 @@
+dist/
+dist-*/
+.build-tmp/
+*.ipk
+*.apk
+*.tar.gz

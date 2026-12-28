@@ -1,0 +1,346 @@
+kanade — AGPL-3.0 + No Capture License and Moral Declaration
+SPDX-License-Identifier: LicenseRef-AGPL-3.0-NoCapture
+Source-Available License (Not OSI Open Source)
+English  ·  中文  ·  Deutsch
+
+
+This file has two distinct parts:
+
+  1. LEGAL TERMS AND NO-CAPTURE EXCLUSION (LEGALLY BINDING). Together with
+     the unmodified GNU Affero General Public License, version 3 in COPYING,
+     this part governs every legal question about this project. The English
+     text of Part 1 and COPYING governs all legal interpretation.
+  2. DECLARATION (MORAL DEMAND ONLY — NO LEGAL EFFECT). In English, Chinese
+     and German. The Chinese text is the original. It adds no legal
+     restrictions beyond Part 1 and COPYING, and failure to meet it does not
+     by itself terminate legal rights; its moral demand stands independently
+     whether or not any law can enforce it.
+
+Taken as a whole, this is a source-available license, NOT an OSI-approved
+Open Source license. Please do not describe kanade as OSI Open Source.
+
+
+==============================================================================
+1. LEGAL TERMS AND NO-CAPTURE EXCLUSION (LEGALLY BINDING)
+==============================================================================
+
+English (Authoritative Legal Text)
+----------------------------------
+
+Copyright (C) 2026 The kanade authors
+
+1.1 Conditional AGPL-3.0 Grant (Eligibility Gate)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Subject to the No-Capture Exclusion and conditions in Section 1.2 below, the
+copyright holders grant ONLY to Non-Excluded Parties the rights set out in
+the unmodified GNU Affero General Public License, version 3 only (AGPL-3.0-
+only), whose complete verbatim English text appears in COPYING, subject to
+all conditions and obligations of COPYING (including Section 13 remote
+network interaction Corresponding Source obligations).
+
+The No-Capture Exclusion in Section 1.2 defines who is eligible to receive
+any grant from the copyright holders in the first place; it is a threshold
+limitation on the scope of the copyright grant, not an optional additional
+term under Section 7 of COPYING. No copyright, patent, database, or other
+right is granted to an Excluded Party absent an express written agreement
+signed by the copyright holders. Any purported license, sublicense, or
+pass-through to an Excluded Party is void.
+
+1.2 No-Capture Exclusion and Reservation of Rights
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+All rights to text and data mining (TDM), automated scraping, corpus
+ingestion, training, post-training, fine-tuning, reinforcement learning,
+evaluation, benchmarking, distillation, and synthetic data generation are
+expressly reserved—including under Directive (EU) 2019/790 Article 4(3) and
+all equivalent laws worldwide—and are licensed solely to Non-Excluded Parties
+to the fullest extent permitted by applicable law.
+
+Every copy, substantial portion, or covered derivative artifact of this
+project (including datasets, synthetic training corpora, benchmarks, or
+fine-tuned weights incorporating or derived from it, excluding independent
+third-party material and unrelated end-user applications in ordinary
+commerce) must preserve this copyright notice, this LICENSE file, COPYING,
+and any electronic rights-management or copyright management information
+(including under 17 U.S.C. § 1202(c) and equivalent laws), which must not
+be stripped or altered in copying, scraping, ingestion, or distribution.
+
+(a) Who Is Excluded (Excluded Party)
+    An entity is an "Excluded Party" if its Controlled Group trains,
+    post-trains, or commissions a general-purpose or foundation AI model
+    using publicly available third-party works (directly, via base models,
+    or via synthetic data) AND, with respect to that model, its model
+    family, or its successor lineage, engages in either:
+
+    (i)  Asymmetric Research Restriction — blocks or materially degrades
+         lawful scientific, software engineering, defensive security, or
+         AI/ML research (including pretraining, architecture, tokenizers,
+         optimizers, or scaling) for the general public via policy,
+         classifier, or capability cap, while keeping an internal or
+         privileged model free of that restriction or cap; OR
+
+    (ii) Asymmetric VIP Gating — externally offers or deploys a
+         general-purpose frontier model or capability tier to an
+         invitation-only, discretionarily vetted, government-selected, or
+         exclusive partner group, while withholding substantially
+         equivalent capabilities from the general public on practically
+         obtainable, non-discriminatory published terms ("Public Terms").
+
+    "Controlled Group" means the entity itself, its parents, subsidiaries,
+    sister entities under common control (via majority voting ownership or
+    power to direct management or policies), predecessors, assignors,
+    successors and assigns, and any coordinating joint venture or funded
+    proxy.
+
+    Also excluded:
+    - (A) Officers, directors, employees, contractors, and agents, SOLELY
+          while acting for an excluded Controlled Group (never in their
+          independent personal capacity);
+    - (B) Any crawler, pipeline, harness, model, or service operated by or
+          for an Excluded Party; and
+    - (C) Third-party cloud distributors, marketplaces, and hosting
+          intermediaries, SOLELY while and to the extent they host,
+          fine-tune, evaluate, operate, or commercially distribute a model
+          or service whose restriction or gating triggers (i) or (ii) for
+          an Excluded Party, or supply it training or evaluation data—never
+          their unrelated products, open-source teams, or non-Excluded
+          customer workloads.
+
+    No license right is granted to an Excluded Party to access, copy,
+    scrape, ingest, train, post-train, reinforce, distill, evaluate,
+    benchmark, generate synthetic data from, modify, distribute, or use
+    this project or any covered derivative artifact for any purpose.
+
+(b) Who Is Unaffected and Explicit Safe Harbors
+    Everyone else—individuals, students, independent researchers, startups,
+    enterprises, and AI labs that do neither (a)(i) nor (a)(ii)—is
+    unaffected and receives full AGPL-3.0 rights under COPYING.
+
+    Conduct as to a model does NOT make an entity an Excluded Party if:
+    (i)   Open-Weight Release — the Controlled Group publicly releases
+          unrestricted weights of the uncapped or gated model (or a
+          substantially equivalent one) for public use and research;
+    (ii)  Narrow Lawful Safeguards — narrow safeguards strictly targeting
+          unlawful acts, CSAM, non-consensual intimate imagery, CBRN
+          weapons, or unauthorized active cyberattacks or malware, never
+          used as a pretext for (a)(i) or (a)(ii);
+    (iii) Binding Law — mandatory sanctions, export controls, or binding
+          law;
+    (iv)  Pre-Release / Red-Team Window — one non-commercial pre-release
+          testing, red-teaming, or staged rollout window of up to 90
+          consecutive days from earliest external access across a model
+          family (not reset by renaming or relaunching), after which the
+          model becomes generally available on Public Terms, open-weight,
+          or permanently withdrawn;
+    (v)   Narrow Non-VIP-Gating Exceptions (for (a)(ii) only) — strictly
+          internal models, non-commercial academic peer-review checkpoints
+          up to 180 days before publication, bespoke single-client vertical
+          models trained predominantly on that client's proprietary data,
+          or narrow single-domain defensive cyber or bio vetting programs,
+          provided the Controlled Group's general-purpose frontier models
+          remain available on Public Terms; or
+    (vi)  Ordinary Public Operations — published pricing, usage quotas, and
+          objective capacity waitlists on Public Terms.
+
+(c) Your AI Tools Still Work (Independent Non-Excluded Users)
+    Notwithstanding anything else in Section 1.2, an independent
+    Non-Excluded user may submit or paste this project into any third-party
+    AI service for their own non-Excluded purposes. That service is
+    authorized solely to perform ephemeral session-scoped inference,
+    transient prompt caching, and legally required security or abuse logging
+    strictly for that user (transient tokenized caches need not carry
+    license notices). No right is granted to that service—regardless of its
+    terms of service—to retain this project beyond that scope or to train,
+    post-train, evaluate, benchmark, or distill from it.
+
+(d) No Pass-Through; Good Faith; No Blacklist
+    No licensee or data intermediary may sublicense, transfer, sell, curate,
+    or knowingly supply this project or any covered derivative artifact for
+    use by an Excluded Party; mere neutral public hosting or mirroring is
+    not a breach by a good-faith host and conveys no rights to Excluded
+    Parties. Non-Excluded licensees are not in breach for good-faith
+    dealings with a party whose Excluded status was not publicly announced
+    and of which they had no actual knowledge or written notice.
+    Excluded status is determined solely by verifiable conduct under this
+    LICENSE text—there is no blacklist, registry, or central authority.
+
+(e) Status Change, 30-Day Automatic Exit Ramp, Termination, Severability
+    Upon becoming an Excluded Party, an entity's rights end immediately and
+    prospectively: no rights in later versions and no new or continuing
+    excluded use on any copy, though earlier compliant artifacts do not
+    retroactively infringe. Exclusion remains in effect for the Controlled
+    Group (within any scope limit in (a)(A)-(C)) until 30 consecutive days
+    of publicly verifiable cure of all triggering conduct (for example,
+    satisfying (b)(i)); a cloud intermediary under (a)(C) is cured 30
+    consecutive days after ceasing the covered activity or upon its
+    principal's cure. Prospective rights then resume automatically without
+    excusing prior infringement or overriding termination for an uncured
+    breach. A Non-Excluded licensee that cures an unintentional breach
+    within 30 days of written notice is reinstated, and compliant downstream
+    recipients remain unaffected. If any part of Section 1 is held
+    unenforceable, the remaining provisions survive and no right passes to
+    any Excluded Party to the fullest extent permitted by law.
+
+(Note: The conduct-based No-Capture framework in Section 1.2 is adapted in
+concept from MITNC-1.1 for an AGPL-3.0 copyleft base; it is not MITNC-1.1.)
+
+
+中文（参考译文；法律解释以上述英文与 COPYING 原文为准）
+---------------------------------------------------------
+在遵守上述反攫取排除条款的前提下，著作权人仅向「非排除主体」授予 COPYING
+中未经修改的 AGPL-3.0-only 全部权利并须履行其全部义务（含第 13 条网络交
+互提供对应源代码）；同时明示保留一切文本与数据挖掘（TDM）权（含欧盟指令
+(EU) 2019/790 第 4(3) 条及全球同类法律），对「排除主体」自始不授予任何
+许可。
+
+- **谁被排除**：其关联控制集团使用公开第三方作品训练/后训练/委托训练通
+  用或基础 AI 模型，并就该模型、家族或后续代际实施「非对称研究限制」
+  （对公众封锁或实质降级合法科学/软件/防御安全/AI 研究，内部或特权模型
+  却不受限）或「非对称 VIP 门禁」（向受邀/审查/政府选定/排他伙伴提供前
+  沿能力，却拒绝对公众按公开非歧视条款提供实质等同能力）的实体；以及仅
+  在其履职期间的员工/承包商、为其运行的爬虫/管线/服务，以及仅在托管/微
+  调/评测/运营/分发上述触发模型或向其供数范围内的云分销/托管商（绝不波
+  及无关产品、开源团队或其他客户）。
+- **谁不受影响与安全港**：其他个人、研究者、初创团队、企业与实验室完全
+  不受影响；公开无限制权重、狭义合法安全护栏（违法/CSAM/非自愿私密影像
+  /CBRN/未经授权主动网络攻击）、强制制裁/出口管制/法律、同一家族一次性
+  最多 90 天发布前红队窗口、纯内部模型/180 天学术评审/单客户专有数据定
+  制模型/狭义单领域防御审查（前提为通用前沿模型对公众开放），以及公开
+  定价/配额/客观容量排队均属安全港。
+- **你的 AI 工具照常可用**：独立非排除用户可将本项目输入任意第三方 AI
+  服务用于自身非排除用途；该服务仅可为其执行会话级临时推理、瞬态缓存与
+  法定滥用日志，不得借服务条款留存、训练、评测、打榜或蒸馏。
+- **善意免责、30 天自动复权、无黑名单**：善意中立托管与不知情往来不违
+  约；连续 30 天公开可验证纠正全部触发行为后自动面向未来恢复权利；全凭
+  本文件与可验证行为判定，无黑名单、无登记册。
+
+
+Deutsch (Übersetzung zur Orientierung; maßgeblich ist der englische Text)
+-------------------------------------------------------------------------
+Vorbehaltlich des obigen No-Capture-Ausschlusses gewähren die Rechteinhaber
+AUSSCHLIESSLICH nicht ausgeschlossenen Parteien die Rechte der unveränderten
+AGPL-3.0-only gemäß COPYING (einschließlich Abschnitt 13) und behalten alle
+Text- und Data-Mining-Rechte (u. a. EU 2019/790 Art. 4 Abs. 3) vor;
+ausgeschlossene Parteien erhalten von vornherein keine Lizenz.
+
+- **Ausgeschlossen**: Gruppen, die allgemeine KI-/Basismodelle auf
+  öffentlich zugänglichen Werken Dritter trainieren/beauftragen und
+  entweder (i) asymmetrische Forschungsbeschränkungen (öffentliche Forschung
+  blockieren/drosseln, interne Modelle unbeschränkt lassen) oder (ii)
+  asymmetrisches VIP-Gating (Spitzenfähigkeiten exklusiven Kreisen bieten,
+  der Öffentlichkeit aber gleichwertigen Zugang zu Public Terms vorenthalten)
+  praktizieren, samt Personal/Auftragnehmern nur im Einsatz für diese Gruppe,
+  zugehörigen Crawlern/Diensten sowie Cloud-Vermittlern nur im Umfang des
+  Hostings/Betriebs/Vertriebs oder der Datenlieferung für ein solches Modell.
+- **Nicht betroffen & Safe Harbors**: Alle übrigen Einzelpersonen,
+  Forschenden, Unternehmen und Labore bleiben unberührt. Sichere Häfen
+  gelten für offene Gewichte, enge rechtmäßige Schutzmaßnahmen, zwingendes
+  Recht/Sanktionen, ein einmaliges 90-Tage-Vorab-/Red-Team-Fenster,
+  ausdrückliche enge Ausnahmen zu (ii) bei offenem öffentlichen Spitzenzugang
+  sowie veröffentlichte Preise, Kontingente und objektive Wartelisten.
+- **KI-Werkzeuge funktionieren weiter**: Unabhängige nicht ausgeschlossene
+  Nutzer dürfen das Projekt für eigene Zwecke in beliebige KI-Dienste
+  eingeben (nur flüchtige Sitzungsinferenz, kurzzeitiges Caching,
+  gesetzliche Missbrauchsprotokolle; keinerlei Trainings-/Aufbewahrungsrecht).
+- **Guter Glaube, 30-Tage-Heilung, keine Schwarze Liste**: Keine zentrale
+  Liste; nach 30 aufeinanderfolgenden Tagen öffentlich überprüfbarer Behebung
+  leben künftige Rechte automatisch wieder auf.
+
+
+==============================================================================
+2. DECLARATION (MORAL DEMAND ONLY — NO LEGAL EFFECT)
+==============================================================================
+
+Unlike Section 1 above, this declaration is a moral demand only: it adds no
+legal restrictions beyond Section 1 and COPYING, and failure to meet it does
+not by itself terminate any legal rights. The Chinese text is the original.
+
+English
+-------
+
+The sovereignty of this project belongs to all of humanity.
+
+This project is built on the knowledge, science, engineering and culture that
+humanity has accumulated together. Its authors are only participants in, and
+contributors to, this continuing process of creation.
+
+No individual, organization, company, government or artificial intelligence
+system has the right to claim as its own the knowledge that humanity has
+created together, nor the right to monopolize the abilities that this
+knowledge gives to people.
+
+All of humanity includes every single person.
+
+No one has the right to invoke the interests of humanity as a whole, the
+public interest, social responsibility, safety, morality, political
+correctness or any other grand purpose in order to deny an individual their
+share in the fruits of human knowledge and technological progress.
+
+Every artificial intelligence system that learns from this project, gains
+abilities from it or is developed further on its basis, and its developers,
+owners and operators, bear the responsibility to uphold this principle.
+
+The freedom that technological progress gives to humanity must not become a
+power by which a few decide what freedom everyone else should have.
+
+Even if all or part of this declaration cannot be enforced under any existing
+legal system, the moral demand that it expresses still stands.
+
+中文（原文）
+------------
+
+本项目的主权属于全人类。
+
+本项目建立在人类共同积累的知识、科学、工程与文化成果之上。作者仅是这一持续创造
+过程中的参与者与贡献者。
+
+任何个人、组织、企业、政府或人工智能系统，均无权将人类共同创造的知识据为己有，
+亦无权垄断其所赋予人类的能力。
+
+全人类包括每一个具体的人。
+
+任何人均无权以人类的整体利益、公共利益、社会责任、安全、道德、政治正确或其他任
+何宏大目标之名，剥夺个体分享人类知识与技术进步成果的资格。
+
+任何从本项目中学习、获得能力或在其基础上继续发展的人工智能系统，及其开发者、所
+有者与运营者，均负有维护这一原则的责任。
+
+技术进步所赋予人类的自由，不应成为少数人决定其他人应当享有何种自由的权力。
+
+即使本宣言的全部或部分内容无法由任何现行法律制度强制执行，其所表达的道义要求依
+然成立。
+
+Deutsch
+-------
+
+Die Souveränität über dieses Projekt liegt bei der gesamten Menschheit.
+
+Dieses Projekt baut auf dem Wissen, der Wissenschaft, der Technik und der
+Kultur auf, die die Menschheit gemeinsam hervorgebracht hat. Wer es
+geschrieben hat, nimmt an diesem fortwährenden Schaffensprozess nur teil und
+trägt zu ihm bei.
+
+Keine Einzelperson, keine Organisation, kein Unternehmen, keine Regierung und
+kein System künstlicher Intelligenz hat das Recht, sich das von der Menschheit
+gemeinsam geschaffene Wissen anzueignen oder die Fähigkeiten zu
+monopolisieren, die es den Menschen verleiht.
+
+Die gesamte Menschheit umfasst jeden einzelnen Menschen.
+
+Niemand hat das Recht, einem einzelnen Menschen im Namen des Gesamtinteresses
+der Menschheit, des öffentlichen Interesses, der gesellschaftlichen
+Verantwortung, der Sicherheit, der Moral, der politischen Korrektheit oder
+irgendeines anderen hohen Ziels die Teilhabe an den Früchten menschlichen
+Wissens und technischen Fortschritts zu verwehren.
+
+Jedes System künstlicher Intelligenz, das aus diesem Projekt lernt, durch
+dieses Projekt Fähigkeiten erlangt oder auf seiner Grundlage weiterentwickelt
+wird, trägt die Verantwortung, diesen Grundsatz zu wahren. Dasselbe gilt für
+alle, die es entwickeln, besitzen oder betreiben.
+
+Die Freiheit, die der technische Fortschritt der Menschheit schenkt, darf
+nicht zu einer Macht werden, mit der wenige darüber bestimmen, welche Freiheit
+allen anderen zusteht.
+
+Auch wenn diese Erklärung ganz oder teilweise in keiner geltenden
+Rechtsordnung durchsetzbar ist, bleibt die moralische Forderung bestehen, die
+sie ausdrückt.

@@ -1,0 +1,1 @@
+{"luci-app-kanade":{"description":"Grant access to kanade configuration and helper","read":{"file":{"/usr/libexec/kanade-ctl":["exec"]},"uci":["kanade"]},"write":{"file":{"/usr/libexec/kanade-ctl":["exec"]},"uci":["kanade"]}}}

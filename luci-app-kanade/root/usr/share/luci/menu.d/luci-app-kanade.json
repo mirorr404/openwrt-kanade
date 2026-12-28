@@ -1,0 +1,1 @@
+{"admin/services/kanade":{"action":{"path":"kanade","type":"view"},"depends":{"acl":["luci-app-kanade"],"uci":{"kanade":true}},"order":62,"title":"Kanade"}}

@@ -1,0 +1,33 @@
+openwrt-kanade — OpenWrt packaging for the Kanade client.
+Packaging by Chow's Muse; the packaged programs are upstream's.
+
+kanade-client
+  Copyright (C) 2026 The kanade authors
+  https://github.com/ShirabeNetwork/Kanade
+  Licensed under AGPL-3.0 + No Capture (see LICENSE together with the
+  unmodified GNU Affero General Public License v3 in COPYING).
+  Source-available, NOT OSI-approved open source. The core package
+  redistributes the official prebuilt client binary unmodified, with
+  its LICENSE/COPYING/NOTICE in /usr/share/doc/kanade/. Corresponding
+  source is available from the upstream repository above.
+
+libcronet
+  Chromium's network stack with the Cronet C API and NaiveProxy
+  extensions, from https://github.com/ShirabeNetwork/Kanade-Cronet
+  Redistributed unmodified; licences of Chromium and its dependencies
+  are in LICENSES.txt inside the core package
+  (/usr/share/doc/kanade/LICENSES.txt).
+
+glibc (bundled loader and libraries)
+  GNU C Library, from Debian trixie packages libc6 and libgcc-s1.
+  glibc is licensed under the GNU Lesser General Public License
+  (LGPL-2.1-or-later; libgcc_s under GPL-3.0 with the GCC Runtime
+  Library Exception). The libraries are redistributed unmodified as
+  separate shared-library files under /usr/lib/kanade/glibc/, loaded
+  at runtime through the bundled ld-linux; they are not linked into
+  any program in this package, and can be replaced with another
+  compatible glibc build. Source: https://www.gnu.org/software/libc/
+  and the Debian source packages for glibc and gcc-14.
+
+This packaging (LuCI app, init scripts, build scripts) is distributed
+under the same terms as Kanade: AGPL-3.0 + No Capture (LICENSE/COPYING).

@@ -1,0 +1,30 @@
+#!/bin/sh
+# Helper for luci-app-kanade: status, service control, log, version.
+
+cmd_status() {
+	pid="$(pidof kanade-client 2>/dev/null | awk '{print $1}')"
+	# The process runs under the bundled glibc loader; its comm may
+	# be the loader name instead.
+	[ -n "$pid" ] || pid="$(pgrep -f 'kanade-client -c /var/etc/kanade' 2>/dev/null | head -n 1)"
+	echo "running=$([ -n "$pid" ] && echo 1 || echo 0)"
+	echo "pid=${pid:-}"
+	echo "version=$(/usr/bin/kanade-client --version 2>/dev/null | head -n 1)"
+	echo "socks=$(uci -q get kanade.main.socks_listen 2>/dev/null):$(uci -q get kanade.main.socks_port 2>/dev/null)"
+}
+
+cmd_log() {
+	logread 2>/dev/null | grep -i kanade | tail -n 100
+}
+
+case "$1" in
+	status) cmd_status ;;
+	log) cmd_log ;;
+	version) /usr/bin/kanade-client --version ;;
+	start|stop|restart|enable|disable|reload)
+		/etc/init.d/kanade "$1"
+		;;
+	*)
+		echo "usage: $0 {status|log|version|start|stop|restart|enable|disable|reload}" >&2
+		exit 1
+		;;
+esac

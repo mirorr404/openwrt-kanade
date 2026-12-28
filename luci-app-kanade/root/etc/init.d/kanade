@@ -1,0 +1,93 @@
+#!/bin/sh /etc/rc.common
+# Kanade client procd service for OpenWrt (experimental).
+# Generates client.toml from UCI. The core is the official glibc build
+# run through a bundled glibc loader (see /usr/lib/kanade).
+
+USE_PROCD=1
+START=99
+STOP=10
+
+toml_escape() {
+	printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'
+}
+
+start_service() {
+	local enabled server port sni username password link loss
+	local socks_listen socks_port socks_username socks_password
+
+	config_load kanade
+	config_get_bool enabled main enabled 0
+	[ "$enabled" = "1" ] || return 0
+
+	config_get server main server ''
+	config_get port main port '443'
+	config_get sni main sni ''
+	config_get username main username ''
+	config_get password main password ''
+	config_get link main link ''
+	config_get loss main loss 'b2on'
+	config_get socks_listen main socks_listen '0.0.0.0'
+	config_get socks_port main socks_port '1080'
+	config_get socks_username main socks_username ''
+	config_get socks_password main socks_password ''
+
+	if [ ! -x /usr/bin/kanade-client ]; then
+		logger -t kanade "kanade-client not found; install the kanade package"
+		return 1
+	fi
+	if [ -z "$link" ] && { [ -z "$server" ] || [ -z "$username" ] || [ -z "$password" ]; }; then
+		logger -t kanade "server/username/password or link is empty; set them in LuCI (Services > Kanade)"
+		return 1
+	fi
+
+	local cfg_dir="/var/etc/kanade" cfg="/var/etc/kanade/client.toml"
+	mkdir -p "$cfg_dir"
+	{
+		echo 'min_version = "0.3.0"'
+		echo ''
+		echo '[server]'
+		# With a link, --from-uri overrides these; placeholders keep
+		# the file valid on its own.
+		echo "name = \"$(toml_escape "${server:-proxy.example.org}")\""
+		echo "port = $port"
+		echo "username = \"$(toml_escape "${username:-alice}")\""
+		echo "password = \"$(toml_escape "${password:-placeholder}")\""
+		[ -n "$sni" ] && echo "sni = \"$(toml_escape "$sni")\""
+		echo ''
+		echo '[transport]'
+		echo "loss = \"$(toml_escape "$loss")\""
+		echo ''
+		echo '[cronet]'
+		echo 'library = "/usr/lib/kanade/libcronet.so"'
+		echo ''
+		echo '[[socks5]]'
+		echo "listen = \"$(toml_escape "$socks_listen"):$socks_port\""
+		if [ -n "$socks_username" ]; then
+			echo "username = \"$(toml_escape "$socks_username")\""
+			echo "password = \"$(toml_escape "$socks_password")\""
+		fi
+	} > "$cfg"
+	chmod 600 "$cfg"
+
+	procd_open_instance
+	if [ -n "$link" ]; then
+		procd_set_param command /usr/bin/kanade-client -c "$cfg" --from-uri
+		procd_set_param env KANADE_URI="$link" HOME="$cfg_dir"
+	else
+		procd_set_param command /usr/bin/kanade-client -c "$cfg"
+		procd_set_param env HOME="$cfg_dir"
+	fi
+	procd_set_param respawn 3600 5 5
+	procd_set_param stdout 1
+	procd_set_param stderr 1
+	procd_close_instance
+}
+
+service_triggers() {
+	procd_add_reload_trigger kanade
+}
+
+reload_service() {
+	stop
+	start
+}
